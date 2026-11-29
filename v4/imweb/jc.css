@@ -4271,3 +4271,7 @@ html.jcs-v3-vm-open{overflow:hidden}
 
 /* GNB 세로폭 80%: 헤더 100px→80px, MY·LOGIN 버튼 44px→35px (PC) */
 @media (min-width: 996px){.jcw:not(#_#_#_).jcw{--hd-height:80px}.jcw:not(#_#_#_) header.hd .hd-top .btn-support{height:35px!important}}
+
+/* 버튼 크기 축소(사이트 전역): 큰 버튼 안쪽 여백 PC 20px 40px→12px 28px, 모바일 10px 24px→8px 18px */
+.jcw:not(#_#_#_):not(z):not(z) :is(.ct,.sc,.v3-fbar) :is(a.btn-more,a.btn-big-support,a.v3-sbtn,a.v3-w,a.v3-hcard-btn,a.v3-fbar-btn,.mt-3>a.btn.btn-primary):not(#v4x):not(#v4y),.jcw:not(#_#_#_):not(#v4y) .btn-lg,.jcw:not(#_#_#_):not(#v4y) .index section.sect2 .btn-big-support{padding:12px 28px!important}
+@media (max-width:995.98px){.jcw:not(#_#_#_):not(z):not(z) :is(.ct,.sc,.v3-fbar) :is(a.btn-more,a.btn-big-support,a.v3-sbtn,a.v3-w,a.v3-hcard-btn,a.v3-fbar-btn,.mt-3>a.btn.btn-primary):not(#v4x):not(#v4y),.jcw:not(#_#_#_):not(#v4y) .btn-lg,.jcw:not(#_#_#_):not(#v4y) .index section.sect2 .btn-big-support{padding:8px 18px!important}}
