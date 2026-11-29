@@ -4268,3 +4268,6 @@ html.jcs-v3-vm-open{overflow:hidden}
 /* 서브 탭 메뉴 고정 (jc.js 의 pinSub 가 .jcw-pin 을 붙인다) */
 .jcw:not(#_#_#_) .ct .sub-menu.jcw-pin{position:fixed!important;left:0!important;right:0!important;width:100%!important;margin-top:0!important}
 
+
+/* GNB 세로폭 80%: 헤더 100px→80px, MY·LOGIN 버튼 44px→35px (PC) */
+@media (min-width: 996px){.jcw:not(#_#_#_).jcw{--hd-height:80px}.jcw:not(#_#_#_) header.hd .hd-top .btn-support{height:35px!important}}
