@@ -4283,3 +4283,6 @@ html.jcs-v3-vm-open{overflow:hidden}
 @media (max-width:575.98px){.jcw:not(#_#_#_):not(z):not(z) .sc [id^="thumbswiper"] dl>dt .v3-st:not(#v4x):not(#v4y){font-size:20px!important}}
 .jcw:not(#_#_#_):not(z):not(z) .thumbnail-swiper .swiperThumbs .swiper-slide .img.thumb:not(#v4x){aspect-ratio:4/3;width:100%;height:auto!important;margin:0!important;overflow:hidden}
 .jcw:not(#_#_#_):not(z):not(z) .thumbnail-swiper .swiperThumbs .swiper-slide .img.thumb img:not(#v4x){width:100%!important;height:100%!important;object-fit:cover}
+
+/* 연수·세미나 서브비주얼 설명문: 3줄 내외로 균형 있게 줄바꿈 */
+@media (min-width:768px){.jcw:not(#_#_#_):not(z):not(z).jcw-p-education .top-visual .contain>p.h4:not(#v4x){max-width:600px;text-wrap:balance;word-break:keep-all}}
