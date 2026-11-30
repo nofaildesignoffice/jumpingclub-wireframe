@@ -144,7 +144,10 @@ var body=$(".board_txt_area",bv),gotKA=forms(body,kind,area);
 if(!gotKA&&(kind||area)){var dl=mk("ul","v3-dl v3-dl-line jc-bv-dl");[["지역",area],["종목",kind]].forEach(function(p){if(!p[1])return;var li=mk("li");li.appendChild(mk("b","",p[0]));li.appendChild(mk("span","",p[1]));dl.appendChild(li)});cont.appendChild(dl)}
 if(body){body.classList.add("jc-bv-body");cont.appendChild(body)}
 /* 수정·삭제 등: 아임웹이 권한에 따라 보여 주는 버튼만 */
-var tools=mk("p","mt-4 jc-bv-tools");$$(".tools.txt a",sum).forEach(function(a){var t=txt(a);if(!t)return;tools.appendChild(proxy(a,mk("a","btn btn-primary-outline btn-sm mr-2",t==="지우기"?"삭제":t)))});cont.appendChild(tools);
+/* 아임웹은 권한을 확인한 뒤 수정·이동·지우기 링크를 늦게 붙이므로, 링크가 바뀔 때마다 다시 그린다 */
+var tools=mk("p","mt-4 jc-bv-tools"),tKey=null;cont.appendChild(tools);
+function drawTools(){var L=(sum?$$(".tools.txt a",sum):[]).filter(function(a){return txt(a)}),k=L.map(function(a){return txt(a)}).join("|");if(k===tKey)return;tKey=k;while(tools.firstChild)tools.removeChild(tools.firstChild);L.forEach(function(a){var t=txt(a);tools.appendChild(proxy(a,mk("a","btn btn-primary-outline btn-sm mr-2",t==="지우기"?"삭제":t)))})}
+drawTools();if(sum&&W.MutationObserver)new MutationObserver(drawTools).observe(sum,{childList:!0,subtree:!0});[600,1500,3000].forEach(function(t){setTimeout(drawTools,t)});
 /* 답글 = 아임웹 댓글을 그대로 옮겨 담는다 */
 var cm=$("#comment_area",bv);if(cm){var box=mk("div","box bg-primary-bg mt-5 jc-bv-reply"),n=txt($("#comment_count",cm))||"0",hb=mk("b","h5","답글 "+n);box.appendChild(hb);var keep=mk("div","board_view jc-bv-keep");keep.appendChild(cm);box.appendChild(keep);cont.appendChild(box);
 var ta=$("textarea",cm);ta&&ta.setAttribute("placeholder","답글을 입력하세요");var sb=$(".textarea_block>.btn-primary",cm);sb&&txt(sb)==="작성"&&(sb.textContent="답글 등록");
