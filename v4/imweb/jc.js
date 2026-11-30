@@ -150,6 +150,8 @@ function drawTools(){var L=(sum?$$(".tools.txt a",sum):[]).filter(function(a){re
 drawTools();if(sum&&W.MutationObserver)new MutationObserver(drawTools).observe(sum,{childList:!0,subtree:!0});[600,1500,3000].forEach(function(t){setTimeout(drawTools,t)});
 /* 답글 = 아임웹 댓글을 그대로 옮겨 담는다 */
 var cm=$("#comment_area",bv);if(cm){var box=mk("div","box bg-primary-bg mt-5 jc-bv-reply"),n=txt($("#comment_count",cm))||"0",hb=mk("b","h5","답글 "+n);box.appendChild(hb);var keep=mk("div","board_view jc-bv-keep");keep.appendChild(cm);box.appendChild(keep);cont.appendChild(box);
+/* 게시판 위젯에서 댓글 사용을 끄면 아임웹이 댓글 입력칸·목록을 내보내지 않는다 → 그때는 답글 상자를 통째로 숨긴다 */
+var useCm=function(){box.style.display=$("#comment_form,.comment_textarea,#comment_container,.comment_list",cm)?"":"none"};useCm();W.MutationObserver&&new MutationObserver(useCm).observe(cm,{childList:!0,subtree:!0});
 var ta=$("textarea",cm);ta&&ta.setAttribute("placeholder","답글을 입력하세요");var sb=$(".textarea_block>.btn-primary",cm);sb&&txt(sb)==="작성"&&(sb.textContent="답글 등록");
 var cc=$("#comment_count",cm);cc&&W.MutationObserver&&new MutationObserver(function(){hb.textContent="답글 "+(txt(cc)||"0")}).observe(cc,{childList:!0,characterData:!0,subtree:!0})}
 /* 이전·다음 글 + 목록 */
