@@ -11,10 +11,14 @@ function txt(e){return e?(e.textContent||"").replace(/\s+/g," ").trim():""}
 function own(e){return e?[].filter.call(e.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.nodeValue}).join(" ").replace(/\s+/g," ").trim():""}
 function proxy(src,el){var h=src.getAttribute("href")||"";if(h&&!/^(#|javascript:)/i.test(h))el.setAttribute("href",h);else{el.setAttribute("href","#");el.addEventListener("click",function(e){e.preventDefault();src.click()})}return el}
 var st=mk("style");st.id="jc-bv-css";st.textContent=[
-".jcw-bv-on [data-widget-type=\"board\"] .board_view{display:none!important}",
+".jcw-bv-on [data-widget-type=\"board\"] .board_view:not(.jc-bv-keep){display:none!important}",
 ".jcw-bv .board-detail-head{align-items:flex-start!important}",
 ".jcw-bv .board-detail-head .v3-st{margin:0}",
 ".jcw-bv .jc-bv-body{margin-top:32px;font-size:16px;line-height:1.8;color:var(--body);word-break:keep-all;overflow-wrap:anywhere}",
+".jcw-bv .jc-bv-body,.jcw-bv .jc-bv-body p{font-size:16px;line-height:1.8}",
+".jcw-bv .jc-bv-keep{padding:0!important;margin:0!important;border:0!important}",
+".jcw-bv .jc-bv-reply .holder{width:24px;height:24px;overflow:hidden;display:flex!important;align-items:center;justify-content:center}",
+".jcw-bv .jc-bv-reply .holder input[type=file]{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer}",
 ".jcw-bv .jc-bv-body img{max-width:100%!important;height:auto!important}",
 ".jcw-bv .jc-bv-dl+.jc-bv-body{margin-top:32px}",
 ".jcw-bv .jc-bv-tools:empty{display:none}",
@@ -55,7 +59,7 @@ var body=$(".board_txt_area",bv);if(body){body.classList.add("jc-bv-body");cont.
 /* 수정·삭제 등: 아임웹이 권한에 따라 보여 주는 버튼만 */
 var tools=mk("p","mt-4 jc-bv-tools");$$(".tools.txt a",sum).forEach(function(a){var t=txt(a);if(!t)return;tools.appendChild(proxy(a,mk("a","btn btn-primary-outline btn-sm mr-2",t==="지우기"?"삭제":t)))});cont.appendChild(tools);
 /* 답글 = 아임웹 댓글을 그대로 옮겨 담는다 */
-var cm=$("#comment_area",bv);if(cm){var box=mk("div","box bg-primary-bg mt-5 jc-bv-reply"),n=txt($("#comment_count",cm))||"0",hb=mk("b","h5","답글 "+n);box.appendChild(hb);box.appendChild(cm);cont.appendChild(box);
+var cm=$("#comment_area",bv);if(cm){var box=mk("div","box bg-primary-bg mt-5 jc-bv-reply"),n=txt($("#comment_count",cm))||"0",hb=mk("b","h5","답글 "+n);box.appendChild(hb);var keep=mk("div","board_view jc-bv-keep");keep.appendChild(cm);box.appendChild(keep);cont.appendChild(box);
 var ta=$("textarea",cm);ta&&ta.setAttribute("placeholder","답글을 입력하세요");var sb=$(".textarea_block>.btn-primary",cm);sb&&txt(sb)==="작성"&&(sb.textContent="답글 등록");
 var cc=$("#comment_count",cm);cc&&W.MutationObserver&&new MutationObserver(function(){hb.textContent="답글 "+(txt(cc)||"0")}).observe(cc,{childList:!0,characterData:!0,subtree:!0})}
 /* 이전·다음 글 + 목록 */
