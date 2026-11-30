@@ -108,8 +108,8 @@ var st=mk("style");st.id="jc-bv-css";st.textContent=[
 function tag(h){return h.replace(/(^|,|\n)\.jcw-bv/g,"$1.jcw:not(#_#_#_).jcw-bv")}
 st.textContent=tag(st.textContent);
 /* 글쓰기 기본 양식(항목|내용 2칸 표)을 이 디자인의 항목 목록(v3-dl)으로 바꿔 보여 준다.
-   "예) …", "… 중 선택", "공개 / 비공개" 처럼 양식 그대로 둔 칸은 뺀다. 지역·종목 칸이 비어 있으면 제목에서 고른 값을 쓴다.
-   연락처 공개 여부가 "비공개"면 연락처를 "비공개"로 보여 준다. 항목이 하나도 채워지지 않은 표는 제목(■ …)과 함께 숨긴다.
+   표의 모든 항목을 적힌 그대로 보여 주고, 표 바로 위의 양식 제목 줄(■ …)만 뺀다. 지역·종목 칸이 양식 그대로("예) …")면 제목에서 고른 값을 쓴다.
+   연락처 공개 여부가 "비공개"면 연락처를 "비공개"로 보여 주고, 공개 여부 줄은 따로 보이지 않는다.
    돌려주는 값: 표 안에 지역·종목 칸이 있었는지 */
 function forms(body,kind,area){if(!body)return!1;var got=!1;
 function ph(v){return!v||/^예\)/.test(v)||/중\s*선택$/.test(v)||/^공개\s*\/\s*비공개$/.test(v)}
@@ -121,12 +121,8 @@ var dl=mk("ul","v3-dl v3-dl-line jc-bv-dl"),n=0;
 rows.forEach(function(tr){var k=txt(tr.cells[0]).replace(/\s*\*$/,"").trim(),c=tr.cells[1],v=txt(c),sub=null;if(!k||/공개\s*여부/.test(k))return;
 if(k==="지역"){got=!0;ph(v)&&area&&(sub=area)}if(k==="종목"){got=!0;ph(v)&&kind&&(sub=kind)}
 if(/^연락처$/.test(k)&&/^비공개$/.test(pub))sub="비공개";
-if(sub==null&&ph(v))return;
 var li=mk("li"),s=mk("span");li.appendChild(mk("b","",k));if(sub!=null)s.textContent=sub;else while(c.firstChild)s.appendChild(c.firstChild);li.appendChild(s);dl.appendChild(li);n++});
 var h=head(tb);drop(h);if(n)tb.parentNode.replaceChild(dl,tb);else drop(tb)});
-/* 양식의 안내 문구를 그대로 둔 경우 지운다 */
-$$("p",body).forEach(function(p){if(/^근무 조건, 우대 사항, 체육관 소개 등을 자유롭게 적어 주세요\.?$/.test(txt(p)))drop(p)});
-$$("p",body).forEach(function(p){if(/^■/.test(txt(p))){var x=p.nextElementSibling;while(x&&!txt(x)&&!x.querySelector("img,iframe,video,table"))x=x.nextElementSibling;x||drop(p)}});
 $$("p",body).forEach(function(p){if(!txt(p)&&!p.querySelector("img,iframe,video")){var x=p.previousElementSibling;if(!x||!txt(x)&&!x.querySelector("img,iframe,video,table"))drop(p)}});
 return got}
 function list(bv){var r=null;$$(".table_bottom a",bv).some(function(a){if(txt(a)==="목록"){r=a;return!0}return!1});return r}
