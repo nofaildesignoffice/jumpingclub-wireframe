@@ -212,3 +212,5 @@ FO_POST_MSA.openAccordion($(col),function(c){if(!c)return;var bc=col.querySelect
 setTimeout(function(){if(box.textContent===WAIT){box.textContent="";li.removeAttribute("data-jc-qa")}},8000)}
 D.addEventListener("click",function(e){var q=e.target.closest&&e.target.closest(".jcw .board-qna .qna-q");if(!q)return;var li=q.closest("li"),box=li&&li.querySelector(".qna-a>div");if(!box||txt(box))return;try{fill(li,box)}catch(err){W.console&&console.error("[jcw] faq",err)}},!0);
 })();
+/* 구인구직 서브비주얼 설명문에서 누적 게시물 수 문장 제거(위젯 원본은 로컬에서 수정, 디자인 게시 전까지 임시 처리) */
+(function(){var D=document;function run(){D.querySelectorAll(".jcw .top-visual .contain>p.h4").forEach(function(p){var t=p.textContent,n=t.replace(/\s*2026년 10월 기준 누적 구인·구직 게시물은 741건입니다\./,"");if(n!==t)p.textContent=n})}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
