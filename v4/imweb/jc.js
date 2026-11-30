@@ -103,7 +103,12 @@ var st=mk("style");st.id="jc-bv-css";st.textContent=[
 ".jcw-bv .jc-bv-reply .textarea_block .holder{position:absolute!important;left:16px;bottom:18px}",
 ".jcw-bv .board-detail-list>div a{display:flex;align-items:center;gap:8px;color:var(--body);font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
 ".jcw-bv .board-detail-list>div a b{flex:none;color:var(--gray);font-weight:500}",
-".jcw-bv .board-detail-list>div a span{overflow:hidden;text-overflow:ellipsis}"
+".jcw-bv .board-detail-list>div a span{overflow:hidden;text-overflow:ellipsis}",
+".jcw-bv .board-detail-list>a.jc-bv-listbtn{order:-1!important;align-self:center!important;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border:1px solid #cfd8e3;border-radius:999px;background:#fff;color:var(--body)!important;font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none}",
+".jcw-bv .board-detail-list>a.jc-bv-listbtn:hover{border-color:var(--body)}",
+".jcw-bv .contents{padding-top:0!important}",
+".jcw-bv .v3-sec{padding-top:40px!important}",
+"@media (max-width:995.98px){\n.jcw-bv .board-detail-list>a.jc-bv-listbtn{align-self:flex-start!important}}"
 ].join("\n");
 function tag(h){return h.replace(/(^|,|\n)\.jcw-bv/g,"$1.jcw:not(#_#_#_).jcw-bv")}
 st.textContent=tag(st.textContent);
@@ -157,7 +162,7 @@ var cc=$("#comment_count",cm);cc&&W.MutationObserver&&new MutationObserver(funct
 /* 이전·다음 글 + 목록 */
 var nav=mk("div","board-detail-list"),pv=mk("div","list-prev"),nx=mk("div","list-next");
 $$(".list_tap a",bv).forEach(function(a){var up=!!$(".icon-arrow-up,[class*=\"arrow-up\"]",a),e=proxy(a,mk("a"));e.appendChild(mk("b","",up?"이전 글":"다음 글"));e.appendChild(mk("span","",txt(a)));(up?pv:nx).appendChild(e)});
-var li=mk("a");li.appendChild(mk("i","icon-board-list","목록"));la?proxy(la,li):li.setAttribute("href",location.pathname);
+var li=mk("a","jc-bv-listbtn","목록 보기");la?proxy(la,li):li.setAttribute("href",location.pathname);
 nav.appendChild(pv);nav.appendChild(li);nav.appendChild(nx);bd.appendChild(nav);
 bv.parentNode.insertBefore(root,bv);D.documentElement.classList.add("jcw-bv-on");
 }

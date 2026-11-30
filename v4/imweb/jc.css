@@ -4275,3 +4275,10 @@ html.jcs-v3-vm-open{overflow:hidden}
 /* 버튼 크기 축소(사이트 전역): 큰 버튼 안쪽 여백 PC 20px 40px→12px 28px, 모바일 10px 24px→8px 18px */
 .jcw:not(#_#_#_):not(z):not(z) :is(.ct,.sc,.v3-fbar) :is(a.btn-more,a.btn-big-support,a.v3-sbtn,a.v3-w,a.v3-hcard-btn,a.v3-fbar-btn,.mt-3>a.btn.btn-primary):not(#v4x):not(#v4y),.jcw:not(#_#_#_):not(#v4y) .btn-lg,.jcw:not(#_#_#_):not(#v4y) .index section.sect2 .btn-big-support{padding:12px 28px!important}
 @media (max-width:995.98px){.jcw:not(#_#_#_):not(z):not(z) :is(.ct,.sc,.v3-fbar) :is(a.btn-more,a.btn-big-support,a.v3-sbtn,a.v3-w,a.v3-hcard-btn,a.v3-fbar-btn,.mt-3>a.btn.btn-primary):not(#v4x):not(#v4y),.jcw:not(#_#_#_):not(#v4y) .btn-lg,.jcw:not(#_#_#_):not(#v4y) .index section.sect2 .btn-big-support{padding:8px 18px!important}}
+
+/* 썸네일 스와이퍼 섹션: 제목 크기를 h3(MUSIC JUMP ROPE 란?)와 맞추고 제목-본문 간격 축소, 썸네일 높이 고정 */
+.jcw:not(#_#_#_):not(z):not(z) .sc [id^="thumbswiper"] dl>dt .v3-st:not(#v4x):not(#v4y){font-size:28px!important;margin-bottom:0!important}
+@media (max-width:995.98px){.jcw:not(#_#_#_):not(z):not(z) .sc [id^="thumbswiper"] dl>dt .v3-st:not(#v4x):not(#v4y){font-size:24px!important}}
+@media (max-width:575.98px){.jcw:not(#_#_#_):not(z):not(z) .sc [id^="thumbswiper"] dl>dt .v3-st:not(#v4x):not(#v4y){font-size:20px!important}}
+.jcw:not(#_#_#_):not(z):not(z) .thumbnail-swiper .swiperThumbs .swiper-slide .img.thumb:not(#v4x){aspect-ratio:4/3;width:100%;height:auto!important;margin:0!important;overflow:hidden}
+.jcw:not(#_#_#_):not(z):not(z) .thumbnail-swiper .swiperThumbs .swiper-slide .img.thumb img:not(#v4x){width:100%!important;height:100%!important;object-fit:cover}
