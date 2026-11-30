@@ -66,11 +66,11 @@ function start(){run();var h=D.getElementById("doz_header_wrap");if(h&&W.Mutatio
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
 })();
 
-/* 게시판 글 보기(구인구직/매매) = 아임웹 기본 게시판 글 보기 화면을 읽어 이 디자인으로 그린다.
+/* 게시판 글 보기(구인구직/매매·협회활동·교육자료 WTRA/WTRA+/CEO) = 아임웹 기본 게시판 글 보기 화면을 읽어 이 디자인으로 그린다.
    제목·분류·작성자·날짜·본문·첨부·수정/삭제·댓글·이전/다음 글은 아임웹 것을 그대로 쓰고(옮겨 담기), 겉모습만 바꾼다.
    제목 앞의 [종목/지역] 은 떼어 내 종목·지역 칸으로 보여 준다 */
 (function(){
-var D=document,W=window,PAGES=/^\/jobs(\/|$)/i;
+var D=document,W=window,PAGES=/^\/(jobs|activity|wtra|wtraplus|ceo)(\/|$)/i;
 if(!PAGES.test(location.pathname)||!/[?&]bmode=view/.test(location.search))return;
 if(D.body&&D.body.classList.contains("admin"))return;
 function $(s,e){return(e||D).querySelector(s)}function $$(s,e){return[].slice.call((e||D).querySelectorAll(s))}
@@ -163,7 +163,21 @@ var m=(inp.value||"").match(RE);if(m){KIND.indexOf(m[1].trim())>-1&&(k.value=m[1
 function paint(){k.classList.toggle("is-empty",!k.value);a.classList.toggle("is-empty",!a.value)}
 function apply(){paint();var rest=(inp.value||"").replace(RE,"");inp.value="["+(k.value||"종목")+"/"+(a.value||"지역")+"] "+rest;fire(inp)}
 k.addEventListener("change",apply);a.addEventListener("change",apply);paint();
+/* 종목·지역을 둘 다 골라야 저장된다 */
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("._save_post");if(!b||(k.value&&a.value))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation&&e.stopImmediatePropagation();(k.value?a:k).focus();W.alert("제목의 종목과 지역을 모두 선택해 주세요.")},!0);
 if(k.value&&a.value)return;if(!RE.test(inp.value||""))apply();
 }
 var n=0;(function wait(){var i=D.getElementById("post_subject");if(i){try{build(i)}catch(e){W.console&&console.error("[jcw] board write",e)}return}if(++n<80)setTimeout(wait,125)})();
+})();
+/* 자주 묻는 질문(아코디언형 게시판을 읽어 그린 .board-qna): 아임웹은 답변(글 본문)을 질문을 열 때 불러온다.
+   질문을 열면 숨긴 게시판의 같은 글을 열어 본문을 받아 답변 칸에 넣는다 */
+(function(){
+var D=document,W=window,WAIT="불러오는 중입니다.";
+function txt(e){return e?(e.textContent||"").replace(/\s+/g," ").trim():""}
+function rows(){var w=null;[].some.call(D.querySelectorAll('[data-widget-type="board"]'),function(x){if(x.querySelector(".acd_row")){w=x;return!0}return!1});return w?[].filter.call(w.querySelectorAll(".acd_row"),function(r){return r.querySelector(".acd_title .title .table-cell")}):[]}
+function fill(li,box){if(li.getAttribute("data-jc-qa")==="1")return;var i=[].indexOf.call(li.parentNode.children,li),r=rows()[i],$=W.jQuery;if(!r||!$||!W.FO_POST_MSA||!FO_POST_MSA.openAccordion)return;var col=r.querySelector("[data-fo-msa-accordion]")||r.querySelector(".acd_collapse");if(!col)return;
+li.setAttribute("data-jc-qa","1");box.textContent=WAIT;
+FO_POST_MSA.openAccordion($(col),function(c){if(!c)return;var bc=col.querySelector(".board_contents");box.textContent="";if(!bc)return;var k=bc.cloneNode(!0);[].forEach.call(k.querySelectorAll(".prod_img,script,style"),function(x){x.parentNode.removeChild(x)});[].forEach.call(k.querySelectorAll(".file_area"),function(x){x.querySelector("a")||x.parentNode.removeChild(x)});while(k.firstChild)box.appendChild(k.firstChild)});
+setTimeout(function(){if(box.textContent===WAIT){box.textContent="";li.removeAttribute("data-jc-qa")}},8000)}
+D.addEventListener("click",function(e){var q=e.target.closest&&e.target.closest(".jcw .board-qna .qna-q");if(!q)return;var li=q.closest("li"),box=li&&li.querySelector(".qna-a>div");if(!box||txt(box))return;try{fill(li,box)}catch(err){W.console&&console.error("[jcw] faq",err)}},!0);
 })();
