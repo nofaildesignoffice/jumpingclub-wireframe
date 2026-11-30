@@ -284,7 +284,7 @@ else if(f.type==="phone"){var r=el("div","ja-row"),s=el("select");s.name=n+"_0";
 else if(f.type==="email"){var r=el("div","ja-row"),a=el("input"),b=el("input"),s=el("select");a.type=b.type="text";a.name=n+"_0";a.placeholder="이메일";b.name=n+"_1";s.name=n+"_2";var o0=el("option","","직접입력");o0.value="";s.appendChild(o0);MAIL.forEach(function(v){var o=el("option","",v);o.value=v;s.appendChild(o)});s.addEventListener("change",function(){b.value=s.value;b.readOnly=!!s.value;sync()});r.appendChild(a);r.appendChild(el("span","","@"));r.appendChild(b);r.appendChild(s);w.appendChild(r)}
 else if(f.type==="photo"){w.className+=" ja-photo";w.appendChild(el("p","ja-h","아래 '증명사진' 항목에서 파일을 올려 주세요."))}
 if(f.help)w.appendChild(el("p","ja-h",f.help));return w}
-var box,box2,ta,photoRow,kinds=[];
+var box,box2,ta,photoRow,kinds=[],skip=false;
 function val(f,pre){var n=pre+f.k,q=function(s){return D.querySelector(".jc-apply "+s)};
 if(f.type==="text"||f.type==="area"){var e=q("[name='"+n+"']");return e?e.value.trim():""}
 if(f.type==="pair")return[0,1].map(function(j){return q("[name='"+n+"_"+j+"']").value.trim()}).filter(Boolean).join(" / ");
@@ -298,12 +298,12 @@ function sync(){if(!ta||!box)return;var out=[];sets().forEach(function(s){out.pu
 function check(){var bad=[];D.querySelectorAll(".ja-err").forEach(function(e){e.classList.remove("ja-err")});sets().forEach(function(s){s.f.forEach(function(f){if(!f.r&&!f.pat)return;var v=val(f,s.p),w=f.type==="photo"?photoRow:D.querySelector(".jc-apply [data-k='"+s.p+f.k+"']"),msg=null;if(f.r&&!v)msg=f.type==="photo"?"증명사진을 첨부해 주세요.":f.t+" 항목을 입력해 주세요.";else if(f.must&&v!==f.must)msg="개인정보 수집·이용에 동의해 주세요.";else if(f.pat&&v&&!f.pat.test(v))msg=f.patMsg;if(msg){bad.push({w:w,m:msg});if(w)w.classList.add("ja-err")}})});return bad}
 function build(){var head=leaf(/^추가정보 입력$/);if(!head)return false;var blk=head.parentElement,form=blk.querySelector("form");if(!form)return false;
 var taRow=rowOf("신청서 내용",form);photoRow=rowOf("증명사진",form);ta=taRow&&taRow.querySelector("textarea");
-kinds=kind();if(!kinds.length){blk.closest("div")&&blk.classList.add("jc-apply-hide");var outer=blk.parentElement;if(outer&&outer.children.length===1)outer.classList.add("jc-apply-hide");return true}
+kinds=kind();if(!kinds.length){style();var card=blk.parentElement;(card&&card.children.length<=2&&card.innerText.trim()===blk.innerText.trim()?card:blk).classList.add("jc-apply-hide");skip=true;return true}
 if(!ta)return false;style();taRow.classList.add("jc-apply-hide");if(photoRow){if(kinds.indexOf("edu")>-1)photoRow.classList.add("jc-apply-photo");else photoRow.classList.add("jc-apply-hide")}
 box=D.getElementById(BOX);if(!box){box=el("div","jc-apply");box.id=BOX;box2=el("div","jc-apply");box2.id=BOX+"-2";var cur=box;sets().forEach(function(s){if(sets().length>1)cur.appendChild(el("h4","",s.h));s.f.forEach(function(f){if(f.type==="photo"&&photoRow){cur=box2;cur.appendChild(el("p","ja-h",f.help));return}cur.appendChild(field(f,s.p))})});[box,box2].forEach(function(b){b.addEventListener("input",sync);b.addEventListener("change",sync)})}
 if(box.parentElement!==blk||box.nextElementSibling!==form)blk.insertBefore(box,form);if(box2.childNodes.length&&(box2.parentElement!==blk||box2.previousElementSibling!==form))blk.insertBefore(box2,form.nextSibling);sync();return true}
 function tick(){try{build()}catch(e){window.console&&console.error("[jcw] apply",e)}}
-var mo=new MutationObserver(function(){if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
+var mo=new MutationObserver(function(){if(skip)return;if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
 function start(){tick();mo.observe(D.body,{childList:true,subtree:true})}
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!/결제하기/.test(b.textContent)||!box||!box.isConnected)return;sync();var bad=check();if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert(bad[0].m);if(bad[0].w)bad[0].w.scrollIntoView({block:"center",behavior:"smooth"})}},true);
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
