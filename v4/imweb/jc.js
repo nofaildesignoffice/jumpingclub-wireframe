@@ -214,3 +214,94 @@ D.addEventListener("click",function(e){var q=e.target.closest&&e.target.closest(
 })();
 /* 구인구직 서브비주얼 설명문에서 누적 게시물 수 문장 제거(위젯 원본은 로컬에서 수정, 디자인 게시 전까지 임시 처리) */
 (function(){var D=document;function run(){D.querySelectorAll(".jcw .top-visual .contain>p.h4").forEach(function(p){var t=p.textContent,n=t.replace(/\s*2026년 10월 기준 누적 구인·구직 게시물은 741건입니다\./,"");if(n!==t)p.textContent=n})}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
+/* 결제 페이지 신청서: 연수/세미나 상품별로 다른 입력 양식을 그리고, 답변을 아임웹 '주문 추가 정보'(신청서 내용)에 채워 주문과 함께 저장 */
+(function(){
+if(!/^\/shop_payment/.test(location.pathname))return;
+var D=document,BOX="jc-apply";
+var PHONE=["010","011","016","017","018","019"],MAIL=["naver.com","hanmail.net","nate.com","gmail.com","daum.net","hotmail.com"];
+var EDU=[
+{k:"subject",t:"응시과목 : 음악줄넘기",r:1,type:"check",o:["3급","2급","1급","갱신"]},
+{k:"license",t:"최종발급번호",type:"text",ph:"최종발급번호"},
+{k:"name",t:"성명(실명)",r:1,type:"text",ph:"성명"},
+{k:"nameEn",t:"성명(실명) - 영문이름",r:1,type:"text",ph:"영문이름"},
+{k:"birth",t:"생년월일",r:1,type:"text",ph:"생년월일(법정생년월일 8자리)",help:"* 법정생년월일 8자리 숫자(ex. 20001010)로만 기입하세요.",pat:/^\d{8}$/,patMsg:"생년월일은 8자리 숫자로 입력해 주세요."},
+{k:"photo",t:"증명사진",r:1,type:"photo",help:"* 파일첨부 용량은 5M 이하입니다. JPG, GIF, PNG 이미지만 등록됩니다."},
+{k:"phone",t:"휴대폰 번호",r:1,type:"phone",help:"* 연락가능한 번호를 입력하세요."},
+{k:"email",t:"이메일주소",r:1,type:"email"},
+{k:"addr",t:"주소",r:1,type:"text",ph:"주소",help:"* 사업장주소 우선기입, 없을시 집주소로 입력하세요."},
+{k:"company",t:"사업장상호",type:"text",ph:"사업장상호"},
+{k:"rank",t:"직급",type:"check",o:["관장(대표)","사범","강사","기타"]},
+{k:"recommender",t:"추천 또는 동반인",type:"text",ph:"추천 또는 동반인"},
+{k:"bank",t:"입금자명, 입금일",type:"pair",ph:["입금자명","ex) 2018-12-10"]},
+{k:"opinion",t:"연수에 대해 바라는점",type:"text",ph:"연수에 대해 바라는점"},
+{k:"route",t:"연수신청경로",type:"check",o:["검색","소개","기타"]},
+{k:"agree",t:"개인정보 수집 및 이용 동의",r:1,type:"radio",o:["동의합니다","동의하지 않습니다."],must:"동의합니다"}
+];
+var SEM=[
+{k:"member",t:"회원 유형",r:1,type:"radio",o:["현 점핑클럽 ceo 회원","현 점핑클럽 wtra 회원","일반"]},
+{k:"name",t:"성함 (가입자명)",r:1,type:"text"},
+{k:"addr",t:"교육관 주소, 상호",r:1,type:"text"},
+{k:"phone",t:"핸드폰번호",r:1,type:"text",ph:"ex 010-0000-0000"},
+{k:"email",t:"이메일 주소",r:1,type:"text",help:"기재한 곳으로 자료전송됩니다 .(오타주의)"},
+{k:"video",t:"방학특강 홍보영상 교육관용 제작 시 영상에 들어갈 상호명과 상담 연락처를 기입해 주세요.",type:"area",help:"(외주업체 제작으로 희망 시 별도 2만원)"},
+{k:"bank",t:"입금일/입금명",r:1,type:"text"},
+{k:"agree",t:"위 개인정보 제공에 동의",r:1,type:"radio",o:["동의"],must:"동의",help:"(공지, 자료 제공에 활용됩니다.)"}
+];
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function leaf(re,root){return Array.prototype.find.call((root||D).querySelectorAll("p,span,div,header,h2,h3,label"),function(e){return!e.children.length&&re.test(e.textContent.trim())})}
+function kind(){var h=leaf(/^주문 상품 정보$/);var sec=h;for(var i=0;sec&&i<4;i++){sec=sec.parentElement;if(sec&&sec.innerText.length>(h.textContent.length+5))break}var t=sec?sec.innerText:"";var k=[];if(/세미나|특강/.test(t))k.push("sem");if(/연수|강사반/.test(t))k.push("edu");return k}
+function rowOf(label,form){var p=leaf(new RegExp("^"+label+"$"),form);if(!p)return null;var r=p;while(r.parentElement&&r.parentElement!==form)r=r.parentElement;return r}
+function style(){if(D.getElementById("jc-apply-css"))return;var s=el("style");s.id="jc-apply-css";s.textContent=[
+".jc-apply{margin:8px 0 20px}",
+".jc-apply h4{font-size:16px;font-weight:700;color:#111;margin:20px 0 12px}",
+".jc-apply .ja-f{padding:14px 0;border-top:1px solid #eef0f3}",
+".jc-apply .ja-l{display:block;font-size:14px;font-weight:600;color:#363636;margin-bottom:8px;line-height:1.5}",
+".jc-apply .ja-l em{color:#376CB2;font-style:normal;margin-left:2px}",
+".jc-apply input[type=text],.jc-apply select,.jc-apply textarea{height:40px;border:1px solid #d3d7dc;border-radius:0;padding:0 12px;font-size:14px;color:#222;background:#fff;width:100%;box-sizing:border-box;outline:0}",
+".jc-apply textarea{height:80px;padding:10px 12px;resize:vertical}",
+".jc-apply input:focus,.jc-apply select:focus,.jc-apply textarea:focus{border-color:#376CB2}",
+".jc-apply .ja-row{display:flex;gap:6px;align-items:center}",
+".jc-apply .ja-row>span{flex:none;color:#888}",
+".jc-apply .ja-row select{flex:0 0 96px}",
+".jc-apply .ja-opts{display:flex;flex-wrap:wrap;gap:8px 18px}",
+".jc-apply .ja-opts label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#363636;cursor:pointer}",
+".jc-apply .ja-opts input{width:16px;height:16px;accent-color:#376CB2;margin:0}",
+".jc-apply .ja-h{font-size:12.5px;color:#888;margin:6px 0 0;line-height:1.5}",
+".jc-apply .ja-f.ja-err input[type=text],.jc-apply .ja-f.ja-err select{border-color:#e5484d}",
+".jc-apply .ja-f.ja-err .ja-l{color:#e5484d}",
+".jc-apply-hide{display:none!important}",
+".jc-apply-photo{padding:14px 0;border-top:1px solid #eef0f3}"
+].join("\n");(D.head||D.documentElement).appendChild(s)}
+function field(f,pre){var w=el("div","ja-f");w.dataset.k=pre+f.k;var l=el("label","ja-l",f.t);if(f.r)l.appendChild(el("em","","*"));w.appendChild(l);var n=pre+f.k;
+if(f.type==="text"){var i=el("input");i.type="text";i.name=n;if(f.ph)i.placeholder=f.ph;w.appendChild(i)}
+else if(f.type==="area"){var a=el("textarea");a.name=n;w.appendChild(a)}
+else if(f.type==="pair"){var r=el("div","ja-row");f.ph.forEach(function(p,j){var i=el("input");i.type="text";i.name=n+"_"+j;i.placeholder=p;r.appendChild(i)});w.appendChild(r)}
+else if(f.type==="check"||f.type==="radio"){var o=el("div","ja-opts");f.o.forEach(function(v){var lb=el("label"),i=el("input");i.type=f.type==="check"?"checkbox":"radio";i.name=n;i.value=v;lb.appendChild(i);lb.appendChild(D.createTextNode(v));o.appendChild(lb)});w.appendChild(o)}
+else if(f.type==="phone"){var r=el("div","ja-row"),s=el("select");s.name=n+"_0";var op=el("option","","연락처");op.value="";s.appendChild(op);PHONE.forEach(function(v){var o=el("option","",v);o.value=v;s.appendChild(o)});r.appendChild(s);[1,2].forEach(function(j){r.appendChild(el("span","","-"));var i=el("input");i.type="text";i.name=n+"_"+j;i.maxLength=4;i.inputMode="numeric";r.appendChild(i)});w.appendChild(r)}
+else if(f.type==="email"){var r=el("div","ja-row"),a=el("input"),b=el("input"),s=el("select");a.type=b.type="text";a.name=n+"_0";a.placeholder="이메일";b.name=n+"_1";s.name=n+"_2";var o0=el("option","","직접입력");o0.value="";s.appendChild(o0);MAIL.forEach(function(v){var o=el("option","",v);o.value=v;s.appendChild(o)});s.addEventListener("change",function(){b.value=s.value;b.readOnly=!!s.value;sync()});r.appendChild(a);r.appendChild(el("span","","@"));r.appendChild(b);r.appendChild(s);w.appendChild(r)}
+else if(f.type==="photo"){w.className+=" ja-photo";w.appendChild(el("p","ja-h","아래 '증명사진' 항목에서 파일을 올려 주세요."))}
+if(f.help)w.appendChild(el("p","ja-h",f.help));return w}
+var box,ta,photoRow,kinds=[];
+function val(f,pre){var n=pre+f.k,q=function(s){return box.querySelector(s)};
+if(f.type==="text"||f.type==="area"){var e=q("[name='"+n+"']");return e?e.value.trim():""}
+if(f.type==="pair")return[0,1].map(function(j){return q("[name='"+n+"_"+j+"']").value.trim()}).filter(Boolean).join(" / ");
+if(f.type==="check"||f.type==="radio")return Array.prototype.map.call(box.querySelectorAll("[name='"+n+"']:checked"),function(i){return i.value}).join(", ");
+if(f.type==="phone"){var p=[0,1,2].map(function(j){return q("[name='"+n+"_"+j+"']").value.trim()});return p[0]&&p[1]&&p[2]?p.join("-"):""}
+if(f.type==="email"){var a=q("[name='"+n+"_0']").value.trim(),b=q("[name='"+n+"_1']").value.trim();return a&&b?a+"@"+b:""}
+if(f.type==="photo")return photoOk()?"첨부함":"";return""}
+function photoOk(){if(!photoRow)return false;var fi=photoRow.querySelector("input[type=file]");if(fi&&fi.files&&fi.files.length)return true;var t=photoRow.innerText.replace(/증명사진|파일 올리기/g,"").trim();return t.length>0}
+function sets(){var s=[];if(kinds.indexOf("edu")>-1)s.push({h:"연수 신청서",f:EDU,p:"e_"});if(kinds.indexOf("sem")>-1)s.push({h:"세미나 신청서",f:SEM,p:"s_"});return s}
+function sync(){if(!ta||!box)return;var out=[];sets().forEach(function(s){out.push("["+s.h+"]");s.f.forEach(function(f){out.push(f.t+": "+(val(f,s.p)||"-"))})});var v=out.join("\n");if(ta.value===v)return;Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"value").set.call(ta,v);ta.dispatchEvent(new Event("input",{bubbles:true}));ta.dispatchEvent(new Event("change",{bubbles:true}))}
+function check(){var bad=[];box.querySelectorAll(".ja-err").forEach(function(e){e.classList.remove("ja-err")});sets().forEach(function(s){s.f.forEach(function(f){if(!f.r&&!f.pat)return;var v=val(f,s.p),w=box.querySelector("[data-k='"+s.p+f.k+"']"),msg=null;if(f.r&&!v)msg=f.t+" 항목을 입력해 주세요.";else if(f.must&&v!==f.must)msg="개인정보 수집·이용에 동의해 주세요.";else if(f.pat&&v&&!f.pat.test(v))msg=f.patMsg;if(msg){bad.push({w:w,m:msg});if(w)w.classList.add("ja-err")}})});return bad}
+function build(){var head=leaf(/^추가정보 입력$/);if(!head)return false;var blk=head.parentElement,form=blk.querySelector("form");if(!form)return false;
+var taRow=rowOf("신청서 내용",form);photoRow=rowOf("증명사진",form);ta=taRow&&taRow.querySelector("textarea");
+kinds=kind();if(!kinds.length){blk.closest("div")&&blk.classList.add("jc-apply-hide");var outer=blk.parentElement;if(outer&&outer.children.length===1)outer.classList.add("jc-apply-hide");return true}
+if(!ta)return false;style();taRow.classList.add("jc-apply-hide");if(photoRow){if(kinds.indexOf("edu")>-1)photoRow.classList.add("jc-apply-photo");else photoRow.classList.add("jc-apply-hide")}
+box=D.getElementById(BOX);if(!box){box=el("div","jc-apply");box.id=BOX;sets().forEach(function(s){if(sets().length>1)box.appendChild(el("h4","",s.h));s.f.forEach(function(f){box.appendChild(field(f,s.p))})});box.addEventListener("input",sync);box.addEventListener("change",sync)}
+if(box.parentElement!==blk||box.nextElementSibling!==form)blk.insertBefore(box,form);sync();return true}
+function tick(){try{build()}catch(e){window.console&&console.error("[jcw] apply",e)}}
+var mo=new MutationObserver(function(){if(!box||!box.isConnected)tick();else if(photoRow&&!photoRow.isConnected)tick()});
+function start(){tick();mo.observe(D.body,{childList:true,subtree:true})}
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!/결제하기/.test(b.textContent)||!box||!box.isConnected)return;sync();var bad=check();if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert(bad[0].m);if(bad[0].w)bad[0].w.scrollIntoView({block:"center",behavior:"smooth"})}},true);
+"loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
+})();
