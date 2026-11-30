@@ -249,7 +249,7 @@ var SEM=[
 ];
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function leaf(re,root){return Array.prototype.find.call((root||D).querySelectorAll("p,span,div,header,h2,h3,label"),function(e){return!e.children.length&&re.test(e.textContent.trim())})}
-function kind(){var h=leaf(/^주문 상품 정보$/);var sec=h;for(var i=0;sec&&i<4;i++){sec=sec.parentElement;if(sec&&sec.innerText.length>(h.textContent.length+5))break}var t=sec?sec.innerText:"";var k=[];if(/세미나|특강/.test(t))k.push("sem");if(/연수|강사반/.test(t))k.push("edu");return k}
+function kind(){var h=leaf(/^주문 상품 정보$/);var sec=h;for(var i=0;sec&&i<4;i++){sec=sec.parentElement;if(sec&&sec.innerText.length>(h.textContent.length+5))break}var t=(sec?sec.innerText:"").replace(/자격 및 연수 신청|세미나 신청/g,"");var k=[];if(/세미나|특강|강사반/.test(t))k.push("sem");if(/자격|연수/.test(t))k.push("edu");return k}
 function rowOf(label,form){var p=leaf(new RegExp("^"+label+"$"),form);if(!p)return null;var r=p;while(r.parentElement&&r.parentElement!==form)r=r.parentElement;return r}
 function style(){if(D.getElementById("jc-apply-css"))return;var s=el("style");s.id="jc-apply-css";s.textContent=[
 ".jc-apply{margin:8px 0 0}",".jc-apply:last-of-type,#jc-apply-2{margin-bottom:20px}",
