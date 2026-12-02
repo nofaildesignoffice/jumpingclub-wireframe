@@ -231,7 +231,6 @@ var EDU=[
 {k:"company",t:"사업장상호",type:"text",ph:"사업장상호"},
 {k:"rank",t:"직급",type:"check",o:["관장(대표)","사범","강사","기타"]},
 {k:"recommender",t:"추천 또는 동반인",type:"text",ph:"추천 또는 동반인"},
-{k:"bank",t:"입금자명, 입금일",type:"pair",ph:["입금자명","ex) 2018-12-10"]},
 {k:"opinion",t:"연수에 대해 바라는점",type:"text",ph:"연수에 대해 바라는점"},
 {k:"route",t:"연수신청경로",type:"check",o:["검색","소개","기타"]},
 {k:"agree",t:"공지 및 자료제공에 활용됩니다.",r:1,type:"radio",o:["동의합니다","동의하지 않습니다."],must:"동의합니다"}
@@ -243,7 +242,6 @@ var SEM=[
 {k:"phone",t:"핸드폰번호",r:1,type:"text",ph:"ex 010-0000-0000"},
 {k:"email",t:"이메일 주소",r:1,type:"text",help:"기재한 곳으로 자료전송됩니다 .(오타주의)"},
 {k:"video",t:"방학특강 홍보영상 교육관용 제작 시 영상에 들어갈 상호명과 상담 연락처를 기입해 주세요.",type:"area",help:"(외주업체 제작으로 희망 시 별도 2만원)"},
-{k:"bank",t:"입금일/입금명",r:1,type:"text"},
 {k:"agree",t:"위 개인정보 제공에 동의",r:1,type:"radio",o:["동의"],must:"동의",help:"(공지, 자료 제공에 활용됩니다.)"}
 ];
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
