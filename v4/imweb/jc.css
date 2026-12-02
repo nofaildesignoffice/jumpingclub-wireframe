@@ -4295,3 +4295,6 @@ body #prod_detail{--jp:#376CB2;--jpb:#EEF3FA;--jd:#111;--jb:#333;--jg:#666;--jl:
 /* 협회소개 탭 버튼: 높이 70%·글자 약간 축소, 탭-본문 간격 축소 */
 @media (min-width:768px){.jcw:not(#_#_#_):not(z):not(z) .sc.business .v3-tg-nav .nav-link{padding:15px 10px 11px!important;font-size:19px!important;line-height:28px!important}.jcw:not(#_#_#_):not(z):not(z) .sc.business .v3-tg .tab-content>.tab-pane>section{padding-top:40px!important}}
 .jcw:not(#_#_#_):not(z):not(z) .sc.business .v3-tg .tab-content>.tab-pane>section{margin-top:0!important}
+
+/* 연수 상품 상세(/education-list): 가격 강제 숨김 — 판매가·옵션가·총 상품금액 */
+body._body_menu_m2026112742d80e20d3e57 #prod_goods_form :is(.pay_number,.real_price,.org_price,.sale_price,.area_price,.opt_block.total,.total_price){display:none!important}

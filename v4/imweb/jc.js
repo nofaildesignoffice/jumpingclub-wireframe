@@ -220,7 +220,6 @@ if(!/^\/shop_payment/.test(location.pathname))return;
 var D=document,BOX="jc-apply";
 var PHONE=["010","011","016","017","018","019"],MAIL=["naver.com","hanmail.net","nate.com","gmail.com","daum.net","hotmail.com"];
 var EDU=[
-{k:"subject",t:"응시과목 : 음악줄넘기",r:1,type:"check",o:["3급","2급","1급","갱신"]},
 {k:"license",t:"최종발급번호",type:"text",ph:"최종발급번호"},
 {k:"name",t:"성명(실명)",r:1,type:"text",ph:"성명"},
 {k:"nameEn",t:"성명(실명) - 영문이름",r:1,type:"text",ph:"영문이름"},
@@ -235,7 +234,7 @@ var EDU=[
 {k:"bank",t:"입금자명, 입금일",type:"pair",ph:["입금자명","ex) 2018-12-10"]},
 {k:"opinion",t:"연수에 대해 바라는점",type:"text",ph:"연수에 대해 바라는점"},
 {k:"route",t:"연수신청경로",type:"check",o:["검색","소개","기타"]},
-{k:"agree",t:"개인정보 수집 및 이용 동의",r:1,type:"radio",o:["동의합니다","동의하지 않습니다."],must:"동의합니다"}
+{k:"agree",t:"공지 및 자료제공에 활용됩니다.",r:1,type:"radio",o:["동의합니다","동의하지 않습니다."],must:"동의합니다"}
 ];
 var SEM=[
 {k:"member",t:"회원 유형",r:1,type:"radio",o:["현 점핑클럽 ceo 회원","현 점핑클럽 wtra 회원","일반"]},
@@ -249,7 +248,7 @@ var SEM=[
 ];
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function leaf(re,root){return Array.prototype.find.call((root||D).querySelectorAll("p,span,div,header,h2,h3,label"),function(e){return!e.children.length&&re.test(e.textContent.trim())})}
-function kind(){var h=leaf(/^주문 상품 정보$/);var sec=h;for(var i=0;sec&&i<4;i++){sec=sec.parentElement;if(sec&&sec.innerText.length>(h.textContent.length+5))break}var t=(sec?sec.innerText:"").replace(/자격 및 연수 신청|세미나 신청/g,"");var k=[];if(/세미나|특강|강사반/.test(t))k.push("sem");if(/자격|연수/.test(t))k.push("edu");return k}
+function kind(){var h=leaf(/^(주문 상품 정보|신청 ?정보)$/);var sec=h;for(var i=0;sec&&i<4;i++){sec=sec.parentElement;if(sec&&sec.innerText.length>(h.textContent.length+5))break}var t=(sec?sec.innerText:"").replace(/자격 및 연수 신청|세미나 신청/g,"");var k=[];if(/세미나|특강|강사반/.test(t))k.push("sem");if(/자격|연수/.test(t))k.push("edu");return k}
 function rowOf(label,form){var p=leaf(new RegExp("^"+label+"$"),form);if(!p)return null;var r=p;while(r.parentElement&&r.parentElement!==form)r=r.parentElement;return r}
 function style(){if(D.getElementById("jc-apply-css"))return;var s=el("style");s.id="jc-apply-css";s.textContent=[
 ".jc-apply{margin:8px 0 0}",".jc-apply:last-of-type,#jc-apply-2{margin-bottom:20px}",
@@ -305,6 +304,6 @@ if(box.parentElement!==blk||box.nextElementSibling!==form)blk.insertBefore(box,f
 function tick(){try{build()}catch(e){window.console&&console.error("[jcw] apply",e)}}
 var mo=new MutationObserver(function(){if(skip)return;if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
 function start(){tick();mo.observe(D.body,{childList:true,subtree:true})}
-D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!/결제하기/.test(b.textContent)||!box||!box.isConnected)return;sync();var bad=check();if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert(bad[0].m);if(bad[0].w)bad[0].w.scrollIntoView({block:"center",behavior:"smooth"})}},true);
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!/결제하기|신청하기/.test(b.textContent)||!box||!box.isConnected)return;sync();var bad=check();if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert(bad[0].m);if(bad[0].w)bad[0].w.scrollIntoView({block:"center",behavior:"smooth"})}},true);
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
 })();
