@@ -1,0 +1,4 @@
+# 공개 배포는 v4/P06-course-1.html 만. 나머지 HTML은 로컬에만 둔다
+*.html
+*.htm
+!v4/P06-course-1.html
