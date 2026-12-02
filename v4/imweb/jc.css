@@ -4298,3 +4298,4 @@ body #prod_detail{--jp:#376CB2;--jpb:#EEF3FA;--jd:#111;--jb:#333;--jg:#666;--jl:
 
 /* 연수 상품 상세(/education-list): 가격 강제 숨김 — 판매가·옵션가·총 상품금액 */
 body._body_menu_m2026112742d80e20d3e57 #prod_goods_form :is(.pay_number,.real_price,.org_price,.sale_price,.area_price,.opt_block.total,.total_price){display:none!important}
+body._body_menu_m2026112742d80e20d3e57 #prod_goods_form .dropdown-item a span.no-margin.blocked{display:none!important}
