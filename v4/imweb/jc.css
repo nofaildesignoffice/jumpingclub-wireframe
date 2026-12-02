@@ -3828,8 +3828,8 @@ html.jcs-is-scroll .jcw:not(#_#_#_) header.hd .hd-top :is(h1:where(:not([data-oh
 .jcw:not(#_#_#_) .v3-lgrid .img img[data-v4png]{object-fit:contain;padding:28px}
 @media (max-width:767.98px){.jcw:not(#_#_#_) .v3-lgrid{grid-template-columns:1fr;gap:16px;margin-top:24px}}
 
-.jcw:not(#_#_#_) .v3-matg:has(#mv0)>.nav-wrap{margin-bottom:48px!important}
-@media (max-width:767.98px){.jcw:not(#_#_#_) .v3-matg:has(#mv0)>.nav-wrap{margin-bottom:32px!important}}
+.jcw:not(#_#_#_) .v3-matg:has(#mv0,#jcmv0)>.nav-wrap{margin-bottom:48px!important}
+@media (max-width:767.98px){.jcw:not(#_#_#_) .v3-matg:has(#mv0,#jcmv0)>.nav-wrap{margin-bottom:32px!important}}
 
 .jcw:not(#_#_#_) .row.domestic-cont:has(img[data-v4alt="급수별 줄넘기 수업 장면"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0!important;align-items:stretch}
 .jcw:not(#_#_#_) .row.domestic-cont:has(img[data-v4alt="급수별 줄넘기 수업 장면"])>.col-md-6{flex:none;max-width:none;width:auto;padding:0!important;margin:0!important;top:auto!important;transform:none!important}
@@ -4299,3 +4299,6 @@ body #prod_detail{--jp:#376CB2;--jpb:#EEF3FA;--jd:#111;--jb:#333;--jg:#666;--jl:
 /* 연수 상품 상세(/education-list): 가격 강제 숨김 — 판매가·옵션가·총 상품금액 */
 body._body_menu_m2026112742d80e20d3e57 #prod_goods_form :is(.pay_number,.real_price,.org_price,.sale_price,.area_price,.opt_block.total,.total_price){display:none!important}
 body._body_menu_m2026112742d80e20d3e57 #prod_goods_form .dropdown-item a span.no-margin.blocked{display:none!important}
+/* 교육관가입 영상: 썸네일 호버 시 움직임 없음 */
+.jcw:not(#_#_#_) .ct .v3-vid.v4-mvid,.jcw:not(#_#_#_) .ct .v3-vid.v4-mvid:hover{transform:none!important;box-shadow:none!important;transition:none!important}
+.jcw:not(#_#_#_) .v3-vid.v4-mvid img,.jcw:not(#_#_#_) .v3-vid.v4-mvid:hover img{transform:none!important;transition:none!important}
