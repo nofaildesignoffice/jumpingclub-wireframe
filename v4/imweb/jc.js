@@ -233,7 +233,7 @@ var EDU=[
 {k:"recommender",t:"추천 또는 동반인",type:"text",ph:"추천 또는 동반인"},
 {k:"opinion",t:"연수에 대해 바라는점",type:"text",ph:"연수에 대해 바라는점"},
 {k:"route",t:"연수신청경로",type:"check",o:["검색","소개","기타"]},
-{k:"agree",t:"공지 및 자료제공에 활용됩니다.",r:1,type:"radio",o:["동의합니다","동의하지 않습니다."],must:"동의합니다"}
+{k:"agree",t:"위 개인정보 제공에 동의",r:1,type:"radio",o:["동의"],must:"동의",help:"(공지, 자료 제공에 활용됩니다.)"}
 ];
 var SEM=[
 {k:"member",t:"회원 유형",r:1,type:"radio",o:["현 점핑클럽 ceo 회원","현 점핑클럽 wtra 회원","일반"]},
