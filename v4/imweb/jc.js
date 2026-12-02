@@ -303,7 +303,7 @@ if(box.parentElement!==blk||box.nextElementSibling!==form)blk.insertBefore(box,f
 function setv(i,v){if(!i||i.value)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(i,v);["input","change","blur"].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))})}
 function ship(){if(!kinds.length)return;var h=leaf(/^배송지 정보$/);if(!h)return;var hd=h.closest("header"),card=hd?hd.parentElement:h.parentElement;if(!card)return;card.classList.add("jc-apply-hide");
 var same=Array.prototype.find.call(card.querySelectorAll("label"),function(l){return/주문자 정보와 동일/.test(l.textContent)}),cb=same&&same.querySelector("input[type=checkbox]");if(cb&&!cb.checked)cb.click();
-setTimeout(function(){var q=function(n){return card.querySelector("input[name='"+n+"']")};setv(q("name"),"연수신청");setv(q("call"),"01000000000");addr(q("addr1"))},300)}
+setTimeout(function(){var q=function(n){return card.querySelector("input[name='"+n+"']")};setv(q("name"),"연수신청");setv(q("call"),"01000000000");setv(q("addr2"),"연수·세미나 신청 (배송 없음)");setTimeout(function(){addr(q("addr1"))},100)},300)}
 /* 배송지 카드의 React 상태에 협회 주소(우편번호 포함)를 직접 넣는다 — 주소찾기 결과와 같은 형태 */
 function addr(i){if(!i)return;var fk=Object.keys(i).find(function(k){return k.indexOf("__reactFiber")===0}),f=fk&&i[fk],n=0;
 while(f&&n<20&&!(f.memoizedProps&&f.memoizedProps.shippingCard!==undefined&&typeof f.memoizedProps.onChange==="function"))f=f.return,n++;
