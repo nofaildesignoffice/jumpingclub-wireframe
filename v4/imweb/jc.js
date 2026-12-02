@@ -299,8 +299,13 @@ kinds=kind();if(!kinds.length){style();var card=blk.parentElement;(card&&card.ch
 if(!ta)return false;style();taRow.classList.add("jc-apply-hide");if(photoRow){if(kinds.indexOf("edu")>-1)photoRow.classList.add("jc-apply-photo");else photoRow.classList.add("jc-apply-hide")}
 box=D.getElementById(BOX);if(!box){box=el("div","jc-apply");box.id=BOX;box2=el("div","jc-apply");box2.id=BOX+"-2";var cur=box;sets().forEach(function(s){if(sets().length>1)cur.appendChild(el("h4","",s.h));s.f.forEach(function(f){if(f.type==="photo"&&photoRow){cur=box2;cur.appendChild(el("p","ja-h",f.help));return}cur.appendChild(field(f,s.p))})});[box,box2].forEach(function(b){b.addEventListener("input",sync);b.addEventListener("change",sync)})}
 if(box.parentElement!==blk||box.nextElementSibling!==form)blk.insertBefore(box,form);if(box2.childNodes.length&&(box2.parentElement!==blk||box2.previousElementSibling!==form))blk.insertBefore(box2,form.nextSibling);sync();return true}
-function tick(){try{build()}catch(e){window.console&&console.error("[jcw] apply",e)}}
-var mo=new MutationObserver(function(){if(skip)return;if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
+/* 연수·세미나 신청은 배송이 없으므로 배송지 정보를 임시값으로 채우고 화면에서 숨긴다 */
+function setv(i,v){if(!i||i.value)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(i,v);["input","change","blur"].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))})}
+function ship(){if(!kinds.length)return;var h=leaf(/^배송지 정보$/);if(!h)return;var hd=h.closest("header"),card=hd?hd.parentElement:h.parentElement;if(!card)return;card.classList.add("jc-apply-hide");
+var same=Array.prototype.find.call(card.querySelectorAll("label"),function(l){return/주문자 정보와 동일/.test(l.textContent)}),cb=same&&same.querySelector("input[type=checkbox]");if(cb&&!cb.checked)cb.click();
+setTimeout(function(){var q=function(n){return card.querySelector("input[name='"+n+"']")};setv(q("name"),"연수신청");setv(q("call"),"01000000000");setv(q("addr1"),"연수·세미나 신청 (배송 없음)");setv(q("addr2"),"배송 없음")},300)}
+function tick(){try{build();ship()}catch(e){window.console&&console.error("[jcw] apply",e)}}
+var shT;var mo=new MutationObserver(function(){clearTimeout(shT);shT=setTimeout(function(){try{ship()}catch(e){}},150);if(skip)return;if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
 function start(){tick();mo.observe(D.body,{childList:true,subtree:true})}
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!/결제하기|신청하기/.test(b.textContent)||!box||!box.isConnected)return;sync();var bad=check();if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert(bad[0].m);if(bad[0].w)bad[0].w.scrollIntoView({block:"center",behavior:"smooth"})}},true);
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
