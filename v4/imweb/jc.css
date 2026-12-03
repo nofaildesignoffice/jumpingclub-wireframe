@@ -4302,3 +4302,6 @@ body._body_menu_m2026112742d80e20d3e57 #prod_goods_form .dropdown-item a span.no
 /* 교육관가입 영상: 썸네일 호버 시 움직임 없음 */
 .jcw:not(#_#_#_) .ct .v3-vid.v4-mvid,.jcw:not(#_#_#_) .ct .v3-vid.v4-mvid:hover{transform:none!important;box-shadow:none!important;transition:none!important}
 .jcw:not(#_#_#_) .v3-vid.v4-mvid img,.jcw:not(#_#_#_) .v3-vid.v4-mvid:hover img{transform:none!important;transition:none!important}
+/* 연수·세미나 상품 모바일 하단 구매하기 버튼도 신청하기로 */
+html body:has(#prod_detail .shop_sub_depth a[href="/education-list"]) #prod_goods_form .buy_btns.mobile a.btn.buy,html body:has(#prod_goods_form ._btn_buy[data-bs-prod-type="subscribe"]) #prod_goods_form .buy_btns.mobile a.btn.buy{font-size:0!important;letter-spacing:0!important}
+html body:has(#prod_detail .shop_sub_depth a[href="/education-list"]) #prod_goods_form .buy_btns.mobile a.btn.buy::after,html body:has(#prod_goods_form ._btn_buy[data-bs-prod-type="subscribe"]) #prod_goods_form .buy_btns.mobile a.btn.buy::after{content:"신청하기";font-size:16px;font-weight:700}
