@@ -236,12 +236,13 @@ var EDU=[
 {k:"agree",t:"위 개인정보 제공에 동의",r:1,type:"radio",o:["동의"],must:"동의",help:"(공지, 자료 제공에 활용됩니다.)"}
 ];
 var SEM=[
-{k:"member",t:"회원 유형",r:1,type:"radio",o:["현 점핑클럽 ceo 회원","현 점핑클럽 wtra 회원","일반"]},
-{k:"name",t:"성함 (가입자명)",r:1,type:"text"},
-{k:"addr",t:"교육관 주소, 상호",r:1,type:"text"},
-{k:"phone",t:"핸드폰번호",r:1,type:"text",ph:"ex 010-0000-0000"},
-{k:"email",t:"이메일 주소",r:1,type:"text",help:"기재한 곳으로 자료전송됩니다 .(오타주의)"},
-{k:"video",t:"방학특강 홍보영상 교육관용 제작 시 영상에 들어갈 상호명과 상담 연락처를 기입해 주세요.",type:"area",help:"(외주업체 제작으로 희망 시 별도 2만원)"},
+{k:"name",t:"성명",r:1,type:"text",ph:"성명"},
+{k:"phone",t:"휴대폰번호",r:1,type:"text",ph:"ex 010-0000-0000"},
+{k:"email",t:"이메일주소",r:1,type:"text",ph:"이메일주소"},
+{k:"recommender",t:"추천인",type:"text",ph:"추천인"},
+{k:"companion",t:"동반인",type:"text",ph:"동반인"},
+{k:"addr",t:"체육관주소(없을시 집주소)",type:"text",ph:"체육관주소(없을시 집주소)"},
+{k:"company",t:"상호",type:"text",ph:"상호"},
 {k:"agree",t:"위 개인정보 제공에 동의",r:1,type:"radio",o:["동의"],must:"동의",help:"(공지, 자료 제공에 활용됩니다.)"}
 ];
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
