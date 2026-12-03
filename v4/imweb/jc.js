@@ -311,7 +311,7 @@ if(!f||n>=20)return;var p=f.memoizedProps,v=p.value||{};if(v.zipcode&&v.addr1&&v
 var u={zipcode:"16334",addr1:"경기 수원시 장안구 대평로90번길 19 (정자동, 라이프스포츠 수원)",addr2:"연수·세미나 신청 (배송 없음)"},m={};for(var k in v)m[k]=v[k];for(k in u)m[k]=u[k];
 p.onChange(m);if(typeof p.onCommit==="function")p.onCommit(m)}
 /* 연수·세미나 상품일 때만 결제 화면 제목을 신청용 문구로 바꾼다 (실물 상품은 기본 문구 그대로) */
-var REN={"결제하기":"신청하기","주문 상품 정보":"신청 정보","주문자 정보":"신청자 정보","주문 요약":"신청 요약"};
+var REN={"결제하기":"신청하기","주문 상품 정보":"신청 정보","주문자 정보":"신청자 정보","구매자 정보":"신청자 정보","주문 요약":"신청 요약"};
 function rename(){if(!kinds.length)return;Array.prototype.forEach.call(D.querySelectorAll("#oms-shop-payment p,#oms-shop-payment span,#oms-shop-payment div,#oms-shop-payment header,#oms-shop-payment h1,#oms-shop-payment h2,#oms-shop-payment h3,#oms-shop-payment strong,.shop_payment_title,h1,h2"),function(e){if(e.children.length||e.closest("button,label,a"))return;var t=e.textContent.trim(),r=REN[t];if(!r)return;var n=e.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(t,r);else e.textContent=r})}
 function tick(){try{build();ship();rename()}catch(e){window.console&&console.error("[jcw] apply",e)}}
 var shT;var mo=new MutationObserver(function(){clearTimeout(shT);shT=setTimeout(function(){try{ship();rename()}catch(e){}},150);if(skip)return;if(!box||!box.isConnected||(box2&&box2.childNodes.length&&!box2.isConnected))tick();else if(photoRow&&!photoRow.isConnected)tick()});
