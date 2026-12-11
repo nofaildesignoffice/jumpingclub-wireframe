@@ -331,3 +331,6 @@ D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(
 })();
 /* 상품 상세: 쇼핑 카테고리가 연수·세미나(자격 연수, 세미나 등)인 상품이면 html에 jc-apply-prod를 붙인다 → jc.css가 PC·모바일 구매하기 버튼을 '신청하기'로 표시 */
 (function(){var D=document;function run(){if(!D.getElementById("prod_detail"))return;var a=D.querySelector("#prod_detail .shop_sub_depth a.active,#prod_detail .shop_sub_depth li.active>a");if(!a)return;var t=a.textContent.replace(/\s+/g," ");if(/세미나|연수|자격|특강|강사/.test(t))D.documentElement.classList.add("jc-apply-prod")}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
+
+/* 연수·세미나 상품 목록(새 쇼핑 목록 위젯, 섀도 DOM): /education-list 상품 카드의 가격을 숨긴다 → 가격은 신청하기 후 결제 페이지에서만 보임 */
+(function(){var D=document,CSS='a.iw-card-info-link[href^="/education-list"] .iw-card-price{display:none!important}';function fix(){var hs=D.querySelectorAll(".js-custom-widget-container");for(var i=0;i<hs.length;i++){var r=hs[i].shadowRoot;if(r&&!r.querySelector("style[data-jc-price]")){var s=D.createElement("style");s.setAttribute("data-jc-price","");s.textContent=CSS;r.appendChild(s)}}}fix();var n=0,t=setInterval(function(){fix();if(++n>40)clearInterval(t)},250);"loading"===D.readyState?D.addEventListener("DOMContentLoaded",fix):fix();new MutationObserver(fix).observe(D.documentElement,{childList:!0,subtree:!0})})();
