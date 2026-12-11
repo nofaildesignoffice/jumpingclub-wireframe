@@ -4309,3 +4309,6 @@ html.jc-apply-prod body #prod_goods_form :is(a._btn_buy,.buy_btns.mobile a.btn.b
 html.jc-apply-prod body #prod_goods_form :is(.pay_detail,.pay_number,.real_price,.org_price,.sale_price,.area_price,.opt_block.total,.total_price){display:none!important}
 html.jc-apply-prod body #prod_goods_form .dropdown-item a span.no-margin.blocked{display:none!important}
 body a[href^="/education-list"] .item-pay-detail{display:none!important}
+
+/* 연수·세미나 목록 카드(/education): 교육 일자·장소를 한 줄로 고정(넘치면 …) → 카드 높이 통일 */
+.jcw:not(#_#_#_):not(z) .board-gallery li>a[href^="/education-list"] .v3-spec li span{flex:1 1 auto;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
