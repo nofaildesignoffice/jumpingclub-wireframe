@@ -4305,9 +4305,7 @@ body._body_menu_m2026112742d80e20d3e57 #prod_goods_form .dropdown-item a span.no
 /* 연수·세미나 카테고리 상품(jc.js가 html.jc-apply-prod 부여): PC·모바일 구매하기 버튼을 신청하기로 */
 html.jc-apply-prod body #prod_goods_form :is(a._btn_buy,.buy_btns.mobile a.btn.buy){font-size:0!important;letter-spacing:0!important}
 html.jc-apply-prod body #prod_goods_form :is(a._btn_buy,.buy_btns.mobile a.btn.buy)::after{content:"신청하기";font-size:16px;font-weight:700}
-/* 연수·세미나 상품: 가격 대신 '가격문의(상세정보 참조)' 표시 (상품 설정 '가격 없음'을 켜면 아임웹이 구매 버튼을 없애므로 끄고 문구만 코드로 표시) */
-html.jc-apply-prod body #prod_goods_form .pay_detail .pay_number{display:inline!important}
-html.jc-apply-prod body #prod_goods_form .pay_detail .real_price{display:inline!important;font-size:0!important;letter-spacing:0!important}
-html.jc-apply-prod body #prod_goods_form .pay_detail .real_price::after{content:"가격문의(상세정보 참조)";font-size:18px;font-weight:700}
-body a[href^="/education-list"] .item-pay-detail .pay{font-size:0!important;letter-spacing:0!important}
-body a[href^="/education-list"] .item-pay-detail .pay::after{content:"가격문의";font-size:15px}
+/* 연수·세미나 상품: 상세페이지·목록에서 가격을 표시하지 않음(가격은 신청하기 후 결제 페이지에서만 보임) */
+html.jc-apply-prod body #prod_goods_form :is(.pay_detail,.pay_number,.real_price,.org_price,.sale_price,.area_price,.opt_block.total,.total_price){display:none!important}
+html.jc-apply-prod body #prod_goods_form .dropdown-item a span.no-margin.blocked{display:none!important}
+body a[href^="/education-list"] .item-pay-detail{display:none!important}
