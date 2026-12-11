@@ -330,4 +330,4 @@ D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",start):start();
 })();
 /* 상품 상세: 쇼핑 카테고리가 연수·세미나(자격 연수, 세미나 등)인 상품이면 html에 jc-apply-prod를 붙인다 → jc.css가 PC·모바일 구매하기 버튼을 '신청하기'로 표시 */
-(function(){var D=document;function run(){if(!D.getElementById("prod_detail"))return;var a=D.querySelector("#prod_detail .shop_sub_depth a.active,#prod_detail .shop_sub_depth li.active>a");if(!a)return;var t=a.textContent.replace(/\s+/g," ");if(/세미나|연수|자격|특강|강사반/.test(t))D.documentElement.classList.add("jc-apply-prod")}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
+(function(){var D=document;function run(){if(!D.getElementById("prod_detail"))return;var a=D.querySelector("#prod_detail .shop_sub_depth a.active,#prod_detail .shop_sub_depth li.active>a");if(!a)return;var t=a.textContent.replace(/\s+/g," ");if(/세미나|연수|자격|특강|강사/.test(t))D.documentElement.classList.add("jc-apply-prod")}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
