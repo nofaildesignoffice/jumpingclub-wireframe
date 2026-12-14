@@ -378,7 +378,7 @@ if(!l){var it=e.closest("li,article,.item,.list-style,.gallery-item,[class*=item
 function heads(){if(D.querySelector(".board_view h1.view_tit")){Array.prototype.forEach.call(D.querySelectorAll("h1:not(.view_tit)"),function(h){var p=D.createElement("p");for(var i=0;i<h.attributes.length;i++)p.setAttribute(h.attributes[i].name,h.attributes[i].value);while(h.firstChild)p.appendChild(h.firstChild);h.parentNode.replaceChild(p,h)})}
 if(!D.querySelector("h1")&&/^\/education-list/.test(location.pathname)){var h=D.createElement("h1");h.className="sr-only";h.textContent="연수·세미나 과정 목록 | 한국음악줄넘기협회";(D.querySelector("main")||D.body).insertBefore(h,(D.querySelector("main")||D.body).firstChild)}}
 function run(){try{heads();alt();names()}catch(e){window.console&&console.error("[jcw] a11y",e)}}
-var t;function later(){clearTimeout(t);t=setTimeout(run,300)}
-"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run();window.addEventListener("load",run);new MutationObserver(later).observe(D.documentElement,{childList:!0,subtree:!0})})();
+var t;function later(){clearTimeout(t);t=setTimeout(function(){(window.requestIdleCallback||setTimeout)(run)},600)}
+"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run();window.addEventListener("load",function(){run();setTimeout(run,2500)});var mo=new MutationObserver(later);mo.observe(D.body||D.documentElement,{childList:!0,subtree:!0});setTimeout(function(){mo.disconnect()},12000);D.addEventListener("click",function(){setTimeout(run,800)},true)})();
 /* 확대 허용: 아임웹 기본 viewport의 user-scalable=no·maximum-scale 제한을 풀어 저시력 사용자가 화면을 키울 수 있게 한다 */
 (function(){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width,initial-scale=1")})();
