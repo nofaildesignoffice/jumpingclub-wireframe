@@ -380,3 +380,5 @@ if(!D.querySelector("h1")&&/^\/education-list/.test(location.pathname)){var h=D.
 function run(){try{heads();alt();names()}catch(e){window.console&&console.error("[jcw] a11y",e)}}
 var t;function later(){clearTimeout(t);t=setTimeout(run,300)}
 "loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run();window.addEventListener("load",run);new MutationObserver(later).observe(D.documentElement,{childList:!0,subtree:!0})})();
+/* 확대 허용: 아임웹 기본 viewport의 user-scalable=no·maximum-scale 제한을 풀어 저시력 사용자가 화면을 키울 수 있게 한다 */
+(function(){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width,initial-scale=1")})();
