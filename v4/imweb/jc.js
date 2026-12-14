@@ -356,3 +356,27 @@ var body=txt(D.querySelector(".board_view .board_txt_area"));var idx=new URLSear
 var RG={"서울":"서울특별시","경기":"경기도","인천":"인천광역시","부산":"부산광역시","대구":"대구광역시","광주":"광주광역시","대전":"대전광역시","울산":"울산광역시","세종":"세종특별자치시","강원":"강원특별자치도","충북":"충청북도","충남":"충청남도","전북":"전북특별자치도","전남":"전라남도","경북":"경상북도","경남":"경상남도","제주":"제주특별자치도"};
 add({"@context":"https://schema.org","@type":"JobPosting","title":title,"description":"<p>"+t.replace(/[<>&]/g,"")+"</p>"+(body?"<p>"+body.slice(0,2000).replace(/[<>&]/g,"")+"</p>":"<p>근무 조건과 지원 방법은 공고 이미지에 안내되어 있습니다.</p>"),"datePosted":f(d),"validThrough":f(v)+"T23:59:59+09:00","hiringOrganization":{"@type":"Organization","name":org},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":RG[reg.trim()]||reg.trim()||"대한민국"}},"identifier":{"@type":"PropertyValue","name":"한국음악줄넘기협회 구인구직","value":idx||""},"url":O+"/jobs/?bmode=view&idx="+(idx||""),"directApply":false})}
 function run(){try{course();job()}catch(e){window.console&&console.error("[jcw] ld",e)}}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
+
+/* 접근성·검색 보완(2026-12-14): 대체텍스트(alt)가 없거나 파일 이름뿐인 이미지에 맥락 alt, 이름 없는 버튼·링크에 aria-label, 제목(H1) 정리 */
+(function(){var D=document;function T(e){return e?e.textContent.replace(/\s+/g," ").trim():""}
+function bad(a){return a==null||!a.trim()||/\.(jpe?g|png|gif|webp|svg|bmp)$/i.test(a.trim())||/^(image|img|이미지|사진|untitled)$/i.test(a.trim())||/^(KakaoTalk_|IMG_|DSC|스크린샷|제목을 입력하세요|\[복사본\])/i.test(a.trim())}
+function H1(){var h=D.querySelector("h1");return T(h).slice(0,40)||D.title.split(/[|:]/)[0].trim()}
+function alt(){var pv=T(D.querySelector("#prod_detail .view_tit,#prod_detail h1")),bv=T(D.querySelector(".board_view h1.view_tit")).replace(/^(구인|구직|체육관 매매)\s*/,""),n={};
+Array.prototype.forEach.call(D.querySelectorAll("img"),function(i){var a=i.getAttribute("alt");if(!bad(a)||i.hasAttribute("data-jc-alt"))return;var v="",src=i.getAttribute("src")||"";
+if(/default_profile/.test(src))v="작성자 프로필";
+else if(i.closest(".pop-container"))v="홈페이지 리뉴얼 안내 공지";
+else if(pv&&i.closest("#prod_image_list,.goods_thumbs"))v=pv+" 대표 이미지";
+else if(pv&&i.closest("#prod_detail"))v=pv+" 상세 안내";
+else if(bv&&i.closest(".board_txt_area"))v=bv+" 공고·게시글 이미지";
+else{var c=i.closest("a,li,.item,.shop-item,._shop_item,.gallery-item,.list-style,.board_list_item,article");var t=c?T(c.querySelector(".item-title,.title,.tit,h2,h3,h4,.list_text_title,._title,.item-name,.item_name,.shop-title"))||(c.getAttribute("title")||"")||T(c).slice(0,40):"";v=t||H1()+" 관련 이미지"}
+n[v]=(n[v]||0)+1;if(n[v]>1&&!/프로필/.test(v))v+=" "+n[v];i.setAttribute("alt",v);i.setAttribute("data-jc-alt","")})}
+var LB=[[/^\/about$|^\/intro$/,"협회소개"],[/^\/activity/,"협회활동"],[/^\/jumpingclub|^\/membershipall/,"점핑클럽이란"],[/^\/membership$/,"교육관가입"],[/^\/education/,"연수·세미나"],[/^\/(WTRA|WTRAPLUS|ceo|library)/,"교육자료실"],[/^\/mall/,"몰"],[/^\/jobs/,"구인구직·매매"],[/^\/support-faq|^\/support$/,"자주 묻는 질문"],[/^\/support-inquiry/,"문의하기"],[/^\/support-location/,"오시는 길"],[/jumpingclub\.co\.kr/,"줄넘기 맛집(온라인캠퍼스)"],[/^\/$/,"홈"],[/^\/login/,"로그인"],[/site_join/,"회원가입"]];
+function names(){Array.prototype.forEach.call(D.querySelectorAll("a,button,[role=button]"),function(e){if(e.getAttribute("aria-label")||e.getAttribute("title")||T(e)||e.querySelector("img[alt]:not([alt=''])"))return;var l="",h=e.getAttribute("href")||"",c=(e.className||"").toString();
+if(/navbar-toggle|btn-gnb-open|toggle/.test(c))l="메뉴 열기";else if(/del|close|bt-times/.test(c)||/popupClose/.test(e.getAttribute("onclick")||""))l="닫기";else if(/prev/.test(c))l="이전";else if(/next/.test(c))l="다음";
+else if(h){var p=h.replace(/^https?:\/\/(www\.)?musicrope\.com/,"");for(var k=0;k<LB.length;k++)if(LB[k][0].test(p)){l=LB[k][1];break}if(!l&&/youtube/.test(h))l="유튜브";if(!l&&/instagram/.test(h))l="인스타그램";if(!l&&/blog\.naver/.test(h))l="네이버 블로그";if(!l&&/band\.us/.test(h))l="밴드";if(!l&&/kakao/.test(h))l="카카오톡 상담";if(!l&&/^tel:/.test(h))l="전화 걸기";if(!l&&/^\/\d+$/.test(p))l="교육자료 게시판"}
+if(l)e.setAttribute("aria-label",l)})}
+function heads(){if(D.querySelector(".board_view h1.view_tit")){Array.prototype.forEach.call(D.querySelectorAll("h1:not(.view_tit)"),function(h){var p=D.createElement("p");for(var i=0;i<h.attributes.length;i++)p.setAttribute(h.attributes[i].name,h.attributes[i].value);while(h.firstChild)p.appendChild(h.firstChild);h.parentNode.replaceChild(p,h)})}
+if(!D.querySelector("h1")&&/^\/education-list/.test(location.pathname)){var h=D.createElement("h1");h.className="sr-only";h.textContent="연수·세미나 과정 목록 | 한국음악줄넘기협회";(D.querySelector("main")||D.body).insertBefore(h,(D.querySelector("main")||D.body).firstChild)}}
+function run(){try{heads();alt();names()}catch(e){window.console&&console.error("[jcw] a11y",e)}}
+var t;function later(){clearTimeout(t);t=setTimeout(run,300)}
+"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run();window.addEventListener("load",run);new MutationObserver(later).observe(D.documentElement,{childList:!0,subtree:!0})})();
