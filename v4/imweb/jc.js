@@ -334,3 +334,25 @@ D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(
 
 /* 연수·세미나 상품 목록(새 쇼핑 목록 위젯, 섀도 DOM): /education-list 상품 카드의 가격을 숨긴다 → 가격은 신청하기 후 결제 페이지에서만 보임 */
 (function(){var D=document,CSS='a.iw-card-info-link[href^="/education-list"] .iw-card-price{display:none!important}';function fix(){var hs=D.querySelectorAll(".js-custom-widget-container");for(var i=0;i<hs.length;i++){var r=hs[i].shadowRoot;if(r&&!r.querySelector("style[data-jc-price]")){var s=D.createElement("style");s.setAttribute("data-jc-price","");s.textContent=CSS;r.appendChild(s)}}}fix();var n=0,t=setInterval(function(){fix();if(++n>40)clearInterval(t)},250);"loading"===D.readyState?D.addEventListener("DOMContentLoaded",fix):fix();new MutationObserver(fix).observe(D.documentElement,{childList:!0,subtree:!0})})();
+
+/* 구조화 데이터 보완(2026-12-14): 연수·세미나 상품 상세 → Course, 구인구직 게시판 '구인' 글 → JobPosting 을 head에 넣는다 */
+(function(){var D=document,O="https://musicrope.com",ORG={"@type":"EducationalOrganization","@id":O+"/#organization","name":"사단법인 한국음악줄넘기협회","url":O+"/"};
+function add(o){var s=D.createElement("script");s.type="application/ld+json";s.setAttribute("data-jc-ld","");s.textContent=JSON.stringify(o);D.head.appendChild(s)}
+function meta(n){var m=D.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]');return m?(m.getAttribute("content")||"").trim():""}
+function txt(e){return e?e.textContent.replace(/\s+/g," ").trim():""}
+function course(){if(!D.getElementById("prod_detail")||D.querySelector("script[data-jc-ld]"))return;var a=D.querySelector("#prod_detail .shop_sub_depth a.active,#prod_detail .shop_sub_depth li.active>a");if(!a||!/세미나|연수|자격|특강|강사/.test(txt(a)))return;
+var p=null;Array.prototype.forEach.call(D.querySelectorAll('script[type="application/ld+json"]'),function(s){try{var j=JSON.parse(s.textContent);if(j["@type"]==="Product")p=j}catch(e){}});
+var name=(p&&p.name||txt(D.querySelector("#prod_detail .view_tit"))||meta("og:title")).trim();if(!name)return;
+var idx=(location.pathname.match(/shop_view\/(\d+)/)||[])[1]||new URLSearchParams(location.search).get("idx");var url=O+"/shop_view/"+(idx?"?idx="+idx:"");
+var o={"@context":"https://schema.org","@type":"Course","@id":url+"#course","name":name,"description":(meta("description")||meta("og:description")||(p&&p.description)||name).slice(0,300),"url":url,"inLanguage":"ko-KR","provider":ORG,"educationalCredentialAwarded":/자격/.test(name)?"사단법인 한국음악줄넘기협회 등록민간자격(줄넘기지도자, 2015-001620)":undefined,
+"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Onsite","location":{"@type":"Place","name":"사단법인 한국음악줄넘기협회 연수원","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"경기도","addressLocality":"수원시 장안구","streetAddress":"대평로90번길 19"}}}};
+if(p&&p.image)o.image=p.image;add(o)}
+function job(){if(!/^\/jobs/.test(location.pathname)||!/bmode=view/.test(location.search)||D.querySelector("script[data-jc-ld]"))return;var h=D.querySelector(".board_view h1.view_tit");if(!h)return;var cat=txt(h.querySelector(".category"));if(cat!=="구인")return;
+var t=txt(h).replace(/^구인\s*/,"");var reg=(t.match(/^\[[^\/\]]*\/([^\]]+)\]/)||[])[1]||"";var rest=t.replace(/^\[[^\]]*\]\s*/,"");var org=(rest.match(/^\[([^\]]+)\]/)||[])[1];
+if(org&&/[구시군동읍면]$/.test(org.split(" ").pop())&&/\]\s*\S/.test(rest)){var r2=rest.replace(/^\[[^\]]*\]\s*/,"");org=(r2.match(/^\[([^\]]+)\]/)||r2.match(/^(\S+)/)||[])[1]}
+if(!org)org=(rest.match(/^(\S+)/)||[])[1]||"";org=org.trim();var title=rest.replace(/^(\[[^\]]*\]\s*)+/,"").trim()||rest;
+var dm=txt(D.querySelector(".board_view .board_summary .date")).match(/(\d{4})-(\d{2})-(\d{2})/);if(!dm||!org)return;var d=new Date(+dm[1],+dm[2]-1,+dm[3]),v=new Date(d.getTime()+60*864e5);function f(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+var body=txt(D.querySelector(".board_view .board_txt_area"));var idx=new URLSearchParams(location.search).get("idx");
+var RG={"서울":"서울특별시","경기":"경기도","인천":"인천광역시","부산":"부산광역시","대구":"대구광역시","광주":"광주광역시","대전":"대전광역시","울산":"울산광역시","세종":"세종특별자치시","강원":"강원특별자치도","충북":"충청북도","충남":"충청남도","전북":"전북특별자치도","전남":"전라남도","경북":"경상북도","경남":"경상남도","제주":"제주특별자치도"};
+add({"@context":"https://schema.org","@type":"JobPosting","title":title,"description":"<p>"+t.replace(/[<>&]/g,"")+"</p>"+(body?"<p>"+body.slice(0,2000).replace(/[<>&]/g,"")+"</p>":"<p>근무 조건과 지원 방법은 공고 이미지에 안내되어 있습니다.</p>"),"datePosted":f(d),"validThrough":f(v)+"T23:59:59+09:00","hiringOrganization":{"@type":"Organization","name":org},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":RG[reg.trim()]||reg.trim()||"대한민국"}},"identifier":{"@type":"PropertyValue","name":"한국음악줄넘기협회 구인구직","value":idx||""},"url":O+"/jobs/?bmode=view&idx="+(idx||""),"directApply":false})}
+function run(){try{course();job()}catch(e){window.console&&console.error("[jcw] ld",e)}}"loading"===D.readyState?D.addEventListener("DOMContentLoaded",run):run()})();
